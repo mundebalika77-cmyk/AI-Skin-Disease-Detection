@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skin Wellness Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #4c51bf 0%, #a24b78 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 30px 30px; 
+            z-index: -1;
+            animation: floatBubbles 30s infinite linear;
+        }
+        @keyframes floatBubbles {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100vh); }
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.98); 
+            border-radius: 25px; 
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15), 0 0 0 8px rgba(255, 255, 255, 0.5); 
+            backdrop-filter: blur(15px);
+        }
+        header {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(45deg, #4c51bf, #764ba2);
+            border-radius: 20px 20px 0 0;
+            color: white;
+        }
+        header h1 {
+            font-size: 3.5em; 
+            font-weight: 700;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.4);
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 0 0 20px 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        nav a:hover, nav a[href="#home"]:target, nav a[href="#scan"]:target, nav a[href="#result"]:target, nav a[href="#progress"]:target, nav a[href="#map"]:target, nav a[href="#chat"]:target {
+            background: #4c51bf; 
+            color: white;
+            box-shadow: 0 4px 10px rgba(76, 81, 191, 0.4);
+        }
+        nav a span {
+            transition: transform 0.3s;
+        }
+        nav a:hover span {
+            transform: scale(1.1); 
+        }
+        section {
+            padding: 40px 30px;
+            display: none;
+            min-height: 400px;
+            animation: fadeIn 0.7s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        
+        }
+        section#home,
+        section#scan:target,
+        section#result:target,
+        section#progress:target,
+        section#map:target,
+        section#chat:target {
+            display: block;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08); 
+            transition: transform 0.4s, box-shadow 0.4s;
+            text-align: center;
+            border-left: 5px solid #4c51bf; 
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15); 
+        }
+        .card h3 {
+            color: #4c51bf;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .btn {
+            background: linear-gradient(135deg, #4c51bf, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px; 
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.4s;
+            transform: skewX(-20deg);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(76, 81, 191, 0.6);
+        }
+        .btn:hover::after {
+            left: 100%;
+        }
+            width: 100%;
+            max-width: 400px;
+            height: 220px;
+            background: #edf2f7;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            font-size: 1.2em;
+            margin: 20px auto;
+            border: 3px dashed #764ba2;
+            transition: background 0.3s;
+        }
+        #scan .mock-image:hover {
+            background: #e2e8f0;
+            border-color: #4c51bf;
+        }
+        
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px; 
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 15px 0 5px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 12px;
+            animation: fillBar 2s ease-out forwards;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            
+        }
+        .fill-high {
+            background: linear-gradient(90deg, #ff9800, #f44336); 
+        }
+        .fill-medium {
+            background: linear-gradient(90deg, #ffeb3b, #ffc107); 
+        }
+        .fill-low {
+            background: linear-gradient(90deg, #4caf50, #2196f3); 
+        }
+        @keyframes fillBar {
+            from { width: 0%; }
+            
+        }
+        .tips-carousel {
+            display: flex;
+            overflow: hidden;
+            width: 100%;
+            height: 100px;
+            position: relative;
+        }
+        .tips-carousel .tip-item {
+            min-width: 100%;
+            padding: 10px;
+            background: #f0f4f8;
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            font-style: italic;
+            color: #4a5568;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.1)
+
+            animation: carousel 30s infinite linear;
+        }
+    
+        @keyframes carousel {
+            0% { transform: translateX(0); }
+            24% { transform: translateX(0); }
+            25% { transform: translateX(-100%); }
+            49% { transform: translateX(-100%); }
+            50% { transform: translateX(-200%); }
+            74% { transform: translateX(-200%); }
+            75% { transform: translateX(-300%); }
+            99% { transform: translateX(-300%); }
+            100% { transform: translateX(0); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffecb3); 
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            animation: pulse 1.5s infinite alternate; 
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 250px;
+            margin: 30px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .slider .before-image {
+            clip-path: inset(0 0 0 50%); 
+            transition: clip-path 0.1s; 
+        }
+        .slider input[type="range"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            cursor: ew-resize;
+            margin: 0;
+            opacity: 0;
+            z-index: 10;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #4c51bf; 
+            color: white;
+            margin-top: auto;
+            border-radius: 0 0 25px 25px;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 10px;
+                border-radius: 15px;
+            }
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ AI Skin Detection ✨</h1>
+            <p>Your Creative Path to Personalized Skin Health Insights</p>
+        </header>
+        <nav>
+            <a href="#home"><span>🏠</span> Home</a>
+            <a href="#scan"><span>📸</span> AI Scan</a>
+            <a href="#result"><span>🎯</span> Deep Results</a>
+            <a href="#progress"><span>🚀</span> My Journey</a>
+            <a href="#map"><span>📍</span> Pro Map</a>
+            <a href="#chat"><span>💬</span> Skin AI Chat</a>
+        </nav>
+
+        <section id="home">
+            <h2>Dashboard Overview</h2>
+            <div class="dashboard">
+                <div class="card">
+                    <h3>One-Click Scan</h3>
+                    <p>Upload a photo or use your camera for an instant AI analysis.</p>
+                    <a href="#scan" class="btn">Start New Scan</a>
+                </div>
+                <div class="card">
+                    <h3>Personalized Routine 🆕</h3>
+                    <p>AI-generated skin routine based on your latest analysis and goals.</p>
+                    <a href="#" class="btn" style="background: linear-gradient(135deg, #10b981, #059669);">View Routine</a>
+                </div>
+                <div class="card">
+                    <h3>Progress Visualization</h3>
+                    <p>See your skin improvements over time with interactive sliders.</p>
+                    <a href="#progress" class="btn">Track Improvements</a>
+                </div>
+                <div class="card">
+                    <h3>Expert Skin Tips</h3>
+                    <div class="tips-carousel">
+                        <div class="tip-item">💧 **Hydration Hack:** Drink a glass of water right now!</div>
+                        <div class="tip-item">🌞 **Sun Protection:** Reapply your SPF every 2 hours outdoors.</div>
+                        <div class="tip-item">🍎 **Diet:** Blueberries are skin super-foods!</div>
+                        <div class="tip-item">🧘‍♀️ **Mindfulness:** Stress often shows on your skin; take a deep breath.</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div class="badge">🥇 Skin Health Champion Badge Unlocked!</div>
+            </div>
+        </section>
+
+        <section id="scan">
+            <h2>📸 AI Scan: Upload Image</h2>
+            <div class="mock-image">
+                <p>Drag & Drop Skin Image Here</p>
+                <small>or click to select file (JPEG/PNG)</small>
+            </div>
+            <div style="text-align: center;">
+                 <a href="#result" class="btn">Analyze & Get Deep Report</a>
+            </div>
+        </section>
+
+        <section id="result">
+            <h2>🎯 Deep Analysis Report</h2>
+            <div class="mock-image" style="max-width: 250px; height: 180px;">
+                <p>Analyzed Skin Area</p>
+            </div>
+            
+            <h3>Condition Probabilities:</h3>
+            
+            <p>Eczema/Dermatitis:</p>
+            <div class="progress-bar">
+                <div class="progress-fill fill-high" style="width: 78%;">78%</div>
+            </div>
+            
+            <p>Mild Acne/Blemishes:</p>
+            <div class="progress-bar">
+                 <div class="progress-fill fill-medium" style="width: 35%;">35%</div>
+            </div>
+            
+            <p>Healthy/Clear Skin:</p>
+            <div class="progress-bar">
+                <div class="progress-fill fill-low" style="width: 15%;">15%</div>
+            </div>
+
+            <br>
+            <div class="card" style="border-left-color: #f44336; text-align: left;">
+                <h3>🧠 AI-Driven Recommendation:</h3>
+                <p>Based on the high probability of Eczema, an immediate switch to **fragrance-free, hypoallergenic moisturizers** is strongly advised. Schedule a follow-up with a pro.</p>
+            </div>
+            <br>
+            <a href="#map" class="btn">Find Nearby Specialist</a>
+        </section>
+
+        <section id="progress">
+            <h2>🚀 My Journey: Before & After</h2>
+            <p style="text-align: center;">Use the slider to compare your skin condition!</p>
+            <div class="slider">
+                <img class="after-image" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='#a8dadc'/><text x='50' y='50' font-family='sans-serif' font-size='10' fill='#1d3557' text-anchor='middle'>After (Improved)</text></svg>" alt="After">
+                
+                <img class="before-image" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='#e63946'/><text x='50' y='50' font-family='sans-serif' font-size='10' fill='white' text-anchor='middle'>Before (Initial)</text></svg>" alt="Before">
+                
+                <input type="range" min="0" max="100" value="50" oninput="this.previousElementSibling.style.clipPath = 'inset(0 0 0 ' + this.value + '%)'">
+            </div>
+            <div style="text-align: center; color: #4c51bf; font-weight: 600;">
+                <p>Drag the center handle to reveal the transformation!</p>
+            </div>
+        </section>
+
+        <section id="map">
+            <h2>📍 Find Nearby Skin Professionals</h2>
+            <div class="mock-image" style="height: 300px;">
+                <p>Interactive Map View (Map Placeholder)</p>
+            </div>
+            <ul style="list-style-type: none; padding: 0; text-align: center;">
+                <li style="padding: 10px 0; border-bottom: 1px dashed #e2e8f0;">🩺 **Dermacare Clinic** - 4.9 stars - *1.2 km*</li>
+                <li style="padding: 10px 0; border-bottom: 1px dashed #e2e8f0;">👩‍⚕️ **Dr. Patel's Skin Hub** - 4.5 stars - *3.5 km*</li>
+                <li style="padding: 10px 0;">🏥 **City Hospital Dermatology** - 4.2 stars - *5.0 km*</li>
+            </ul>
+        </section>
+
+        <section id="chat">
+            <h2>💬 Skin AI Chat Assistant</h2>
+            <div class="chat-messages">
+                <p><strong>AI:</strong> Welcome! I can answer questions about your skin report or general skincare. How can I help?</p>
+                <p style="text-align: right;"><strong>You:</strong> Tips for dry skin?</p>
+                <p><strong>AI:</strong> For dry skin, look for products with **hyaluronic acid** and **ceramides**. Apply moisturizer immediately after patting your skin dry.</p>
+                <p style="text-align: right;"><strong>You:</strong> What does Eczema mean?</p>
+                <p><strong>AI:</strong> Eczema is a condition that causes the skin to become **itchy, dry, and inflamed**. It often requires specific, gentle care.</p>
+            </div>
+            <div class="input-group">
+                <input type="text" placeholder="Ask your AI skin assistant a question..." readonly>
+                <button class="btn" style="padding: 12px 20px;">Send</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 AI Skin Detection. Creative, Private, and Effective.</p>
+    </footer>
+</body>
+</html>
